@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/ag-payroll-calculator/">
+<!-- BASE:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<!-- SEO Meta Tags -->
+<title>AG Cellular Payroll Hours Calculator</title>
+<meta name="description" content="Payroll hours calculator for AG Cellular Repair Center: enter punch-card times, get regular hours, overtime and gross pay per employee." />
+<meta property="og:title" content="AG Cellular Payroll Hours Calculator" />
+<meta property="og:description" content="Payroll hours calculator for AG Cellular Repair Center: enter punch-card times, get regular hours, overtime and gross pay per employee." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AG Cellular Payroll Hours Calculator" />
+<meta name="twitter:description" content="Payroll hours calculator for AG Cellular Repair Center: enter punch-card times, get regular hours, overtime and gross pay per employee." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mx96vjo8-a12yz";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://app.paygogpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10333');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='72sUHXgfMx';
+  var apiBase='https://app.paygogpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='72sUHXgfMx';
+  var apiBase='https://app.paygogpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div><h1 data-t="title">Payroll Hours Calculator</h1><small>AG Cellular Repair Center</small></div>
+  <button class="ghost" id="langBtn">Español</button>
+</header>
+<main>
+  <section class="card noprint">
+    <h2 data-t="period">Pay period</h2>
+    <div class="grid">
+      <div><label data-t="start">Period start date</label><input type="date" id="pStart"></div>
+      <div><label data-t="len">Length</label>
+        <select id="pLen"><option value="semi" data-t="semi">Semi-monthly (1–15 / 16–end)</option><option value="7" data-t="wk1">1 week</option><option value="14" data-t="wk2">2 weeks</option></select></div>
+      <div><label data-t="wkStart">Workweek starts on</label><select id="pWk"></select></div>
+      <div><label data-t="otAfter">Overtime after (hrs / week)</label><input type="number" id="pOT" min="0" step="0.5" inputmode="decimal"></div>
+      <div><label data-t="otMult">Overtime rate (×)</label><input type="number" id="pMult" min="1" step="0.25" inputmode="decimal"></div>
+      <div><label data-t="round">Round punches to</label>
+        <select id="pRound"><option value="0" data-t="exact">Exact minute</option><option value="5">5 min</option><option value="6">6 min (1/10 hr)</option><option value="15">15 min</option></select></div>
+    </div>
+    <p class="note" data-t="otNote">Overtime is counted per workweek (federal rule: over 40 hours in one workweek, paid at 1.5×).</p>
+  </section>
+
+  <section class="card">
+    <div class="chips" id="chips"></div>
+    <div id="empEditor"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="summary">Payroll summary</h2>
+    <div class="scroll"><table id="sumTable"></table></div>
+    <div class="row noprint" style="margin-top:12px">
+      <button class="pri" id="csvBtn" data-t="csv">Export CSV</button>
+      <button id="printBtn" data-t="print">Print</button>
+      <button class="danger" id="clearBtn" data-t="clearAll">Clear punches</button>
+    </div>
+    <p class="note" data-t="disc">Gross pay before taxes and deductions. Double-check against your payroll provider.</p>
+  </section>
+</main>
+<script>
+(function(){
+const T={
+ en:{title:"Payroll Hours Calculator",period:"Pay period",start:"Period start date",len:"Length",semi:"Semi-monthly (1–15 / 16–end)",wkStart:"Workweek starts on",wk1:"1 week",wk2:"2 weeks",otAfter:"Overtime after (hrs / week)",otMult:"Overtime rate (×)",round:"Round punches to",exact:"Exact minute",otNote:"Overtime is counted per workweek (federal rule: over 40 hours in one workweek, paid at 1.5×). On semi-monthly periods, a workweek that crosses into the next period only counts the days inside this period.",summary:"Payroll summary",csv:"Export CSV",print:"Print",clearAll:"Clear punches",disc:"Gross pay before taxes and deductions. Double-check against your payroll provider.",add:"+ Add employee",name:"Employee name",rate:"Hourly rate ($)",day:"Day",in:"In",out:"Out",hrs:"Hours",week:"Week",total:"Total",reg:"Regular",ot:"Overtime",gross:"Gross pay",emp:"Employee",remove:"Remove employee",miss:"Missing punch",noEmp:"Add an employee to start.",confirmRm:"Remove this employee?",confirmClear:"Clear all punch times for every employee?",newEmp:"Employee",hm:"h:mm",dec:"decimal",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],daysL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],lang:"Español"},
+ es:{title:"Calculadora de Horas de Nómina",period:"Periodo de pago",start:"Fecha de inicio",len:"Duración",semi:"Quincenal (1–15 / 16–fin)",wkStart:"La semana laboral empieza el",wk1:"1 semana",wk2:"2 semanas",otAfter:"Tiempo extra después de (hrs / semana)",otMult:"Pago de tiempo extra (×)",round:"Redondear checadas a",exact:"Minuto exacto",otNote:"El tiempo extra se cuenta por semana laboral (regla federal: más de 40 horas en una semana laboral, pagadas a 1.5×). En periodos quincenales, una semana que cruza al siguiente periodo solo cuenta los días dentro de este periodo.",summary:"Resumen de nómina",csv:"Exportar CSV",print:"Imprimir",clearAll:"Borrar checadas",disc:"Pago bruto antes de impuestos y deducciones. Verifícalo con tu proveedor de nómina.",add:"+ Agregar empleado",name:"Nombre del empleado",rate:"Pago por hora ($)",day:"Día",in:"Entrada",out:"Salida",hrs:"Horas",week:"Semana",total:"Total",reg:"Regular",ot:"Extra",gross:"Pago bruto",emp:"Empleado",remove:"Eliminar empleado",miss:"Falta checada",noEmp:"Agrega un empleado para empezar.",confirmRm:"¿Eliminar este empleado?",confirmClear:"¿Borrar todas las checadas de todos los empleados?",newEmp:"Empleado",hm:"h:mm",dec:"decimal",days:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],daysL:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],lang:"English"}
+};
+const KEY="agPayrollCalc.v2";
+function mondayOf(d){const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseISO(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.settings){const n=new Date();S={settings:{start:iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()<=15?1:16)),len:"semi",wk:0,ot:40,mult:1.5,round:0,lang:"en"},emps:[],active:null}}
+if(!S.emps.length){const id=Date.now();S.emps.push({id,name:"",rate:"",p:{}});S.active=id}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const L=()=>T[S.settings.lang];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function periodBounds(){const s=parseISO(S.settings.start);if(S.settings.len==="semi"){const y=s.getFullYear(),m=s.getMonth();if(s.getDate()<=15)return[new Date(y,m,1),15];const last=new Date(y,m+1,0).getDate();return[new Date(y,m,16),last-15]}return[s,+S.settings.len]}
+function dates(){const out=[];const [d0,n]=periodBounds();for(let i=0;i<n;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);out.push(d)}return out}
+function wkKey(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()-(+S.settings.wk)+7)%7));return iso(x)}
+function toMin(t){if(!t)return null;const [h,m]=t.split(":").map(Number);let v=h*60+m;const r=+S.settings.round;if(r)v=Math.round(v/r)*r;return v}
+function dayCalc(pp){// pp: [in1,out1,in2,out2]
+  let mins=0,miss=false;
+  for(let i=0;i<6;i+=2){const a=toMin(pp&&pp[i]),b=toMin(pp&&pp[i+1]);
+    if(a==null&&b==null)continue;if(a==null||b==null){miss=true;continue}
+    let d=b-a;if(d<0)d+=1440;mins+=d}
+  return{mins,miss}}
+function empCalc(e){
+  const ds=dates();const weeks=[];let w=null;
+  let lastK=null;ds.forEach((d,i)=>{const wk=wkKey(d);if(wk!==lastK){w={mins:0,days:[]};weeks.push(w);lastK=wk}
+    const k=iso(d);const c=dayCalc(e.p[k]);w.mins+=c.mins;w.days.push({d,k,...c})});
+  const thr=(+S.settings.ot||0)*60;let reg=0,ot=0,miss=0;
+  weeks.forEach(wk=>{wk.ot=Math.max(0,wk.mins-thr);wk.reg=wk.mins-wk.ot;reg+=wk.reg;ot+=wk.ot;wk.days.forEach(x=>{if(x.miss)miss++})});
+  const rate=+e.rate||0;const gross=(reg/60)*rate+(ot/60)*rate*(+S.settings.mult||1.5);
+  return{weeks,reg,ot,total:reg+ot,gross,miss}}
+const hm=m=>Math.floor(m/60)+":"+String(Math.round(m%60)).padStart(2,"0");
+const dec=m=>(m/60).toFixed(2);
+const money=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function renderStatic(){
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=L()[el.dataset.t];if(v)el.textContent=v});
+  document.documentElement.lang=S.settings.lang;$("langBtn").textContent=L().lang;
+  $("pStart").value=S.settings.start;$("pLen").value=S.settings.len;$("pWk").innerHTML=L().daysL.map((d,i)=>`<option value="${i}">${d}</option>`).join("");$("pWk").value=S.settings.wk;$("pOT").value=S.settings.ot;$("pMult").value=S.settings.mult;$("pRound").value=S.settings.round;
+}
+function renderChips(){
+  const c=$("chips");c.innerHTML="";
+  S.emps.forEach((e,i)=>{const b=document.createElement("button");b.className="chip"+(e.id===S.active?" on":"");b.textContent=e.name||L().newEmp+" "+(i+1);b.onclick=()=>{S.active=e.id;save();renderAll()};c.appendChild(b)});
+  const a=document.createElement("button");a.className="chip";a.textContent=L().add;
+  a.onclick=()=>{const id=Date.now();S.emps.push({id,name:"",rate:S.emps.length?S.emps[S.emps.length-1].rate:"",p:{}});S.active=id;save();renderAll();setTimeout(()=>{const n=$("eName");n&&n.focus()},0)};
+  c.appendChild(a);
+}
+function renderEditor(){
+  const box=$("empEditor");const e=S.emps.find(x=>x.id===S.active);
+  if(!e){box.innerHTML="<p class='note'>"+L().noEmp+"</p>";return}
+  const t=L();const r=empCalc(e);
+  let h=`<div class="grid"><div><label>${t.name}</label><input id="eName" value="${esc(e.name)}" autocomplete="off"></div><div><label>${t.rate}</label><input id="eRate" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(e.rate)}"></div></div>`;
+  h+=`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>${t.day}</th><th>${t.in}</th><th>${t.out}</th><th>${t.in}</th><th>${t.out}</th><th>${t.in}</th><th>${t.out}</th><th class="num">${t.hrs}</th></tr></thead><tbody>`;
+  r.weeks.forEach((wk,wi)=>{
+    wk.days.forEach(x=>{const pp=e.p[x.k]||[];
+      h+=`<tr class="${x.miss?"miss":""}"><td>${t.days[x.d.getDay()]} ${x.d.getMonth()+1}/${x.d.getDate()}${x.miss?`<br><span class="flag">${t.miss}</span>`:""}</td>`;
+      for(let i=0;i<6;i++)h+=`<td class="punch"><input type="time" data-k="${x.k}" data-i="${i}" value="${esc(pp[i]||"")}"></td>`;
+      h+=`<td class="num">${x.mins?hm(x.mins):"—"}</td></tr>`});
+    h+=`<tr class="wk"><td colspan="7">${t.week} ${wi+1}: ${t.reg} ${hm(wk.reg)} · ${t.ot} ${hm(wk.ot)}</td><td class="num">${hm(wk.mins)}</td></tr>`;
+  });
+  h+=`</tbody></table></div>`;
+  h+=`<div class="stats"><div class="stat"><label>${t.reg}</label><div class="big">${hm(r.reg)}</div><small>${dec(r.reg)} ${t.dec}</small></div><div class="stat"><label>${t.ot}</label><div class="big">${hm(r.ot)}</div><small>${dec(r.ot)} ${t.dec}</small></div><div class="stat"><label>${t.total}</label><div class="big">${hm(r.total)}</div><small>${dec(r.total)} ${t.dec}</small></div><div class="stat"><label>${t.gross}</label><div class="big">${money(r.gross)}</div></div></div>`;
+  h+=`<div class="row noprint" style="margin-top:12px"><button class="danger" id="rmBtn">${t.remove}</button></div>`;
+  box.innerHTML=h;
+  $("eName").oninput=ev=>{e.name=ev.target.value;save();renderChips();renderSummary()};
+  $("eRate").oninput=ev=>{e.rate=ev.target.value;save();renderSummaryAndStats()};
+  box.querySelectorAll("input[type=time]").forEach(inp=>inp.onchange=ev=>{const k=ev.target.dataset.k,i=+ev.target.dataset.i;e.p[k]=e.p[k]||["","","","","",""];e.p[k][i]=ev.target.value;save();renderEditor();renderSummary()});
+  $("rmBtn").onclick=()=>{if(!confirm(t.confirmRm))return;S.emps=S.emps.filter(x=>x.id!==e.id);S.active=S.emps.length?S.emps[0].id:null;save();renderAll()};
+}
+function renderSummaryAndStats(){// rate change: refresh stats without killing focus on the rate field
+  const e=S.emps.find(x=>x.id===S.active);if(!e)return;const r=empCalc(e);const big=document.querySelectorAll("#empEditor .stat .big");if(big[3])big[3].textContent=money(r.gross);renderSummary()}
+function renderSummary(){
+  const t=L();let h=`<thead><tr><th>${t.emp}</th><th class="num">${t.rate}</th><th class="num">${t.reg}</th><th class="num">${t.ot}</th><th class="num">${t.total}</th><th class="num">${t.gross}</th></tr></thead><tbody>`;
+  let R=0,O=0,G=0;
+  S.emps.forEach((e,i)=>{const r=empCalc(e);R+=r.reg;O+=r.ot;G+=r.gross;
+    h+=`<tr><td>${esc(e.name||t.newEmp+" "+(i+1))}${r.miss?` <span class="flag">⚠ ${t.miss} (${r.miss})</span>`:""}</td><td class="num">${e.rate?money(+e.rate):"—"}</td><td class="num">${dec(r.reg)}</td><td class="num">${dec(r.ot)}</td><td class="num">${dec(r.total)}</td><td class="num">${money(r.gross)}</td></tr>`});
+  h+=`<tr class="tot"><td>${t.total}</td><td></td><td class="num">${dec(R)}</td><td class="num">${dec(O)}</td><td class="num">${dec(R+O)}</td><td class="num">${money(G)}</td></tr></tbody>`;
+  $("sumTable").innerHTML=h;
+}
+function renderAll(){renderStatic();renderChips();renderEditor();renderSummary()}
+
+$("langBtn").onclick=()=>{S.settings.lang=S.settings.lang==="en"?"es":"en";save();renderAll()};
+$("pStart").onchange=ev=>{if(ev.target.value){let v=ev.target.value;if(S.settings.len==="semi"){const d=parseISO(v);v=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()<=15?1:16))}S.settings.start=v;save();renderAll()}};
+$("pLen").onchange=ev=>{const v=ev.target.value;S.settings.len=v==="semi"?"semi":+v;if(v==="semi"){const s=parseISO(S.settings.start);S.settings.start=iso(new Date(s.getFullYear(),s.getMonth(),s.getDate()<=15?1:16))}save();renderAll()};
+$("pWk").onchange=ev=>{S.settings.wk=+ev.target.value;save();renderEditor();renderSummary()};
+$("pOT").oninput=ev=>{S.settings.ot=ev.target.value;save();renderEditor();renderSummary()};
+$("pMult").oninput=ev=>{S.settings.mult=ev.target.value;save();renderEditor();renderSummary()};
+$("pRound").onchange=ev=>{S.settings.round=+ev.target.value;save();renderEditor();renderSummary()};
+$("printBtn").onclick=()=>window.print();
+$("clearBtn").onclick=()=>{if(!confirm(L().confirmClear))return;S.emps.forEach(e=>e.p={});save();renderAll()};
+$("csvBtn").onclick=()=>{
+  const t=L();const rows=[["Employee","Date","In","Out","In","Out","In","Out","Hours"]];
+  S.emps.forEach((e,i)=>{const r=empCalc(e);const n=e.name||t.newEmp+" "+(i+1);
+    r.weeks.forEach(wk=>wk.days.forEach(x=>{const pp=e.p[x.k]||[];if(x.mins||pp.some(Boolean))rows.push([n,x.k,...[0,1,2,3,4,5].map(j=>pp[j]||""),dec(x.mins)])}));
+    rows.push([n,"TOTAL","","","","","","","Regular "+dec(r.reg)+" | OT "+dec(r.ot)+" | Gross "+r.gross.toFixed(2)]);});
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="payroll-"+S.settings.start+".csv";a.click();
+};
+renderAll();
+})();
+</script>
+</body>
+</html>
