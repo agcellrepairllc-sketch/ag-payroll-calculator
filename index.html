@@ -321,13 +321,15 @@
     <div class="grid">
       <div><label data-t="start">Period start date</label><input type="date" id="pStart"></div>
       <div><label data-t="len">Length</label>
-        <select id="pLen"><option value="semi" data-t="semi">Semi-monthly (1–15 / 16–end)</option><option value="7" data-t="wk1">1 week</option><option value="14" data-t="wk2">2 weeks</option></select></div>
+        <select id="pLen"><option value="14" data-t="wk2">Bi-weekly (2 weeks)</option><option value="7" data-t="wk1">Weekly</option><option value="semi" data-t="semi">Semi-monthly (1–15 / 16–end)</option></select></div>
       <div><label data-t="wkStart">Workweek starts on</label><select id="pWk"></select></div>
       <div><label data-t="otAfter">Overtime after (hrs / week)</label><input type="number" id="pOT" min="0" step="0.5" inputmode="decimal"></div>
       <div><label data-t="otMult">Overtime rate (×)</label><input type="number" id="pMult" min="1" step="0.25" inputmode="decimal"></div>
       <div><label data-t="round">Round punches to</label>
         <select id="pRound"><option value="0" data-t="exact">Exact minute</option><option value="5">5 min</option><option value="6">6 min (1/10 hr)</option><option value="15">15 min</option></select></div>
     </div>
+    <div class="row" style="margin-top:12px"><button id="prevBtn">◀</button><strong id="rangeLbl" style="flex:1;text-align:center"></strong><button id="nextBtn">▶</button></div>
+    <label class="row" style="margin-top:10px;font-size:13px;color:var(--ink)"><input type="checkbox" id="pSun" style="width:auto"> <span data-t="hideSun">Hide Sundays (closed)</span></label>
     <p class="note" data-t="otNote">Overtime is counted per workweek (federal rule: over 40 hours in one workweek, paid at 1.5×).</p>
   </section>
 
@@ -350,16 +352,18 @@
 <script>
 (function(){
 const T={
- en:{title:"Payroll Hours Calculator",period:"Pay period",start:"Period start date",len:"Length",semi:"Semi-monthly (1–15 / 16–end)",wkStart:"Workweek starts on",wk1:"1 week",wk2:"2 weeks",otAfter:"Overtime after (hrs / week)",otMult:"Overtime rate (×)",round:"Round punches to",exact:"Exact minute",otNote:"Overtime is counted per workweek (federal rule: over 40 hours in one workweek, paid at 1.5×). On semi-monthly periods, a workweek that crosses into the next period only counts the days inside this period.",summary:"Payroll summary",csv:"Export CSV",print:"Print",clearAll:"Clear punches",disc:"Gross pay before taxes and deductions. Double-check against your payroll provider.",add:"+ Add employee",name:"Employee name",rate:"Hourly rate ($)",day:"Day",in:"In",out:"Out",hrs:"Hours",week:"Week",total:"Total",reg:"Regular",ot:"Overtime",gross:"Gross pay",emp:"Employee",remove:"Remove employee",miss:"Missing punch",noEmp:"Add an employee to start.",confirmRm:"Remove this employee?",confirmClear:"Clear all punch times for every employee?",newEmp:"Employee",hm:"h:mm",dec:"decimal",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],daysL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],lang:"Español"},
- es:{title:"Calculadora de Horas de Nómina",period:"Periodo de pago",start:"Fecha de inicio",len:"Duración",semi:"Quincenal (1–15 / 16–fin)",wkStart:"La semana laboral empieza el",wk1:"1 semana",wk2:"2 semanas",otAfter:"Tiempo extra después de (hrs / semana)",otMult:"Pago de tiempo extra (×)",round:"Redondear checadas a",exact:"Minuto exacto",otNote:"El tiempo extra se cuenta por semana laboral (regla federal: más de 40 horas en una semana laboral, pagadas a 1.5×). En periodos quincenales, una semana que cruza al siguiente periodo solo cuenta los días dentro de este periodo.",summary:"Resumen de nómina",csv:"Exportar CSV",print:"Imprimir",clearAll:"Borrar checadas",disc:"Pago bruto antes de impuestos y deducciones. Verifícalo con tu proveedor de nómina.",add:"+ Agregar empleado",name:"Nombre del empleado",rate:"Pago por hora ($)",day:"Día",in:"Entrada",out:"Salida",hrs:"Horas",week:"Semana",total:"Total",reg:"Regular",ot:"Extra",gross:"Pago bruto",emp:"Empleado",remove:"Eliminar empleado",miss:"Falta checada",noEmp:"Agrega un empleado para empezar.",confirmRm:"¿Eliminar este empleado?",confirmClear:"¿Borrar todas las checadas de todos los empleados?",newEmp:"Empleado",hm:"h:mm",dec:"decimal",days:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],daysL:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],lang:"English"}
+ en:{title:"Payroll Hours Calculator",period:"Pay period",start:"Period start date",len:"Length",semi:"Semi-monthly (1–15 / 16–end)",wkStart:"Workweek starts on",wk1:"Weekly",wk2:"Bi-weekly (2 weeks)",hideSun:"Hide Sundays (closed)",otAfter:"Overtime after (hrs / week)",otMult:"Overtime rate (×)",round:"Round punches to",exact:"Exact minute",otNote:"Overtime is counted per workweek (federal rule: over 40 hours in one workweek, paid at 1.5×). On semi-monthly periods, a workweek that crosses into the next period only counts the days inside this period.",summary:"Payroll summary",csv:"Export CSV",print:"Print",clearAll:"Clear punches",disc:"Gross pay before taxes and deductions. Double-check against your payroll provider.",add:"+ Add employee",name:"Employee name",rate:"Hourly rate ($)",day:"Day",in:"In",out:"Out",hrs:"Hours",week:"Week",total:"Total",reg:"Regular",ot:"Overtime",gross:"Gross pay",emp:"Employee",remove:"Remove employee",miss:"Missing punch",noEmp:"Add an employee to start.",confirmRm:"Remove this employee?",confirmClear:"Clear all punch times for every employee?",newEmp:"Employee",hm:"h:mm",dec:"decimal",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],daysL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],lang:"Español"},
+ es:{title:"Calculadora de Horas de Nómina",period:"Periodo de pago",start:"Fecha de inicio",len:"Duración",semi:"Quincenal (1–15 / 16–fin)",wkStart:"La semana laboral empieza el",wk1:"Semanal",wk2:"Catorcenal (2 semanas)",hideSun:"Ocultar domingos (cerrado)",otAfter:"Tiempo extra después de (hrs / semana)",otMult:"Pago de tiempo extra (×)",round:"Redondear checadas a",exact:"Minuto exacto",otNote:"El tiempo extra se cuenta por semana laboral (regla federal: más de 40 horas en una semana laboral, pagadas a 1.5×). En periodos quincenales, una semana que cruza al siguiente periodo solo cuenta los días dentro de este periodo.",summary:"Resumen de nómina",csv:"Exportar CSV",print:"Imprimir",clearAll:"Borrar checadas",disc:"Pago bruto antes de impuestos y deducciones. Verifícalo con tu proveedor de nómina.",add:"+ Agregar empleado",name:"Nombre del empleado",rate:"Pago por hora ($)",day:"Día",in:"Entrada",out:"Salida",hrs:"Horas",week:"Semana",total:"Total",reg:"Regular",ot:"Extra",gross:"Pago bruto",emp:"Empleado",remove:"Eliminar empleado",miss:"Falta checada",noEmp:"Agrega un empleado para empezar.",confirmRm:"¿Eliminar este empleado?",confirmClear:"¿Borrar todas las checadas de todos los empleados?",newEmp:"Empleado",hm:"h:mm",dec:"decimal",days:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],daysL:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],lang:"English"}
 };
-const KEY="agPayrollCalc.v2";
+const KEY="agPayrollCalc.v3";
+const ANCHOR="2026-11-16";
 function mondayOf(d){const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function parseISO(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!S.settings){const n=new Date();S={settings:{start:iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()<=15?1:16)),len:"semi",wk:0,ot:40,mult:1.5,round:0,lang:"en"},emps:[],active:null}}
+function lastDoneStart(){const a=parseISO(ANCHOR),t=new Date();t.setHours(0,0,0,0);const n=Math.floor((t-a)/864e5/14);const d=new Date(a);d.setDate(a.getDate()+14*(n-1));return iso(d<a?a:d)}
+if(!S||!S.settings){S={settings:{start:lastDoneStart(),len:14,wk:1,hideSun:true,ot:40,mult:1.5,round:0,lang:"en"},emps:[],active:null}}
 if(!S.emps.length){const id=Date.now();S.emps.push({id,name:"",rate:"",p:{}});S.active=id}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
@@ -391,7 +395,7 @@ const money=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFrac
 function renderStatic(){
   document.querySelectorAll("[data-t]").forEach(el=>{const v=L()[el.dataset.t];if(v)el.textContent=v});
   document.documentElement.lang=S.settings.lang;$("langBtn").textContent=L().lang;
-  $("pStart").value=S.settings.start;$("pLen").value=S.settings.len;$("pWk").innerHTML=L().daysL.map((d,i)=>`<option value="${i}">${d}</option>`).join("");$("pWk").value=S.settings.wk;$("pOT").value=S.settings.ot;$("pMult").value=S.settings.mult;$("pRound").value=S.settings.round;
+  $("pStart").value=S.settings.start;$("pLen").value=S.settings.len;$("pWk").innerHTML=L().daysL.map((d,i)=>`<option value="${i}">${d}</option>`).join("");$("pWk").value=S.settings.wk;$("pSun").checked=!!S.settings.hideSun;{const ds=dates();let last=ds[ds.length-1];if(S.settings.hideSun&&last.getDay()===0)last=ds[ds.length-2];const f=d=>d.toLocaleDateString(S.settings.lang==="es"?"es-MX":"en-US",{month:"short",day:"numeric"});$("rangeLbl").textContent=f(ds[0])+" – "+f(last)+", "+last.getFullYear()}$("pOT").value=S.settings.ot;$("pMult").value=S.settings.mult;$("pRound").value=S.settings.round;
 }
 function renderChips(){
   const c=$("chips");c.innerHTML="";
@@ -407,7 +411,7 @@ function renderEditor(){
   let h=`<div class="grid"><div><label>${t.name}</label><input id="eName" value="${esc(e.name)}" autocomplete="off"></div><div><label>${t.rate}</label><input id="eRate" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(e.rate)}"></div></div>`;
   h+=`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>${t.day}</th><th>${t.in}</th><th>${t.out}</th><th>${t.in}</th><th>${t.out}</th><th>${t.in}</th><th>${t.out}</th><th class="num">${t.hrs}</th></tr></thead><tbody>`;
   r.weeks.forEach((wk,wi)=>{
-    wk.days.forEach(x=>{const pp=e.p[x.k]||[];
+    wk.days.forEach(x=>{const pp=e.p[x.k]||[];if(S.settings.hideSun&&x.d.getDay()===0&&!pp.some(Boolean))return;
       h+=`<tr class="${x.miss?"miss":""}"><td>${t.days[x.d.getDay()]} ${x.d.getMonth()+1}/${x.d.getDate()}${x.miss?`<br><span class="flag">${t.miss}</span>`:""}</td>`;
       for(let i=0;i<6;i++)h+=`<td class="punch"><input type="time" data-k="${x.k}" data-i="${i}" value="${esc(pp[i]||"")}"></td>`;
       h+=`<td class="num">${x.mins?hm(x.mins):"—"}</td></tr>`});
@@ -441,6 +445,9 @@ $("pWk").onchange=ev=>{S.settings.wk=+ev.target.value;save();renderEditor();rend
 $("pOT").oninput=ev=>{S.settings.ot=ev.target.value;save();renderEditor();renderSummary()};
 $("pMult").oninput=ev=>{S.settings.mult=ev.target.value;save();renderEditor();renderSummary()};
 $("pRound").onchange=ev=>{S.settings.round=+ev.target.value;save();renderEditor();renderSummary()};
+$("pSun").onchange=ev=>{S.settings.hideSun=ev.target.checked;save();renderAll()};
+function shift(dir){const s0=parseISO(S.settings.start);if(S.settings.len==="semi"){let y=s0.getFullYear(),m=s0.getMonth(),h=s0.getDate()<=15?0:1;h+=dir;if(h>1){h=0;m++}if(h<0){h=1;m--}S.settings.start=iso(new Date(y,m,h?16:1))}else{s0.setDate(s0.getDate()+dir*S.settings.len);S.settings.start=iso(s0)}save();renderAll()}
+$("prevBtn").onclick=()=>shift(-1);$("nextBtn").onclick=()=>shift(1);
 $("printBtn").onclick=()=>window.print();
 $("clearBtn").onclick=()=>{if(!confirm(L().confirmClear))return;S.emps.forEach(e=>e.p={});save();renderAll()};
 $("csvBtn").onclick=()=>{
